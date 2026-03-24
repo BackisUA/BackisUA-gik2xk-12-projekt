@@ -1,0 +1,245 @@
+/* Global RC Car Theme Styling - Modern Professional Design */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: linear-gradient(135deg, #0a0e15 0%, #0f1419 25%, #1a1f2e 50%, #0f1419 75%, #0a0e15 100%);
+  background-attachment: fixed;
+  color: #d0d0d0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
+    Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.4);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #00d4ff, #0099cc);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #00e6ff, #00aadd);
+}
+
+/* Links */
+a {
+  color: #00d4ff;
+  transition: all 0.3s ease;
+  text-decoration: none;
+}
+
+a:hover {
+  color: #00f0ff;
+  text-shadow: 0 0 8px rgba(0, 212, 255, 0.6);
+}
+
+/* Code element */
+code {
+  background-color: rgba(0, 0, 0, 0.4);
+  color: #00d4ff;
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-family: "Courier New", monospace;
+  font-size: 13px;
+}
+
+/* Selection */
+::selection {
+  background-color: rgba(0, 212, 255, 0.3);
+  color: #00d4ff;
+}
+
+/* MUI Paper Components */
+.MuiPaper-root {
+  background: linear-gradient(135deg, rgba(15, 20, 25, 0.9), rgba(10, 14, 21, 0.9));
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(0, 212, 255, 0.1);
+}
+
+/* MUI Card */
+.MuiCard-root {
+  background: linear-gradient(135deg, rgba(26, 31, 46, 0.85), rgba(15, 20, 25, 0.85));
+  border: 1px solid rgba(0, 212, 255, 0.15);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5), 0 0 20px rgba(0, 212, 255, 0.05);
+  transition: all 0.3s ease;
+}
+
+.MuiCard-root:hover {
+  border-color: rgba(0, 212, 255, 0.3);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6), 0 0 30px rgba(0, 212, 255, 0.1);
+  transform: translateY(-4px);
+}
+
+/* MUI Buttons */
+.MuiButton-contained {
+  background: linear-gradient(135deg, #00d4ff 0%, #0099cc 100%);
+  box-shadow: 0 4px 15px rgba(0, 212, 255, 0.3);
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.MuiButton-contained:hover {
+  box-shadow: 0 6px 25px rgba(0, 212, 255, 0.5);
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, #00e6ff 0%, #00aadd 100%);
+}
+
+.MuiButton-outlined {
+  border-color: rgba(0, 212, 255, 0.4);
+  color: #00d4ff;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.MuiButton-outlined:hover {
+  background-color: rgba(0, 212, 255, 0.08);
+  border-color: rgba(0, 212, 255, 0.8);
+  color: #00f0ff;
+  box-shadow: 0 0 15px rgba(0, 212, 255, 0.2);
+}
+
+/* MUI TextField */
+.MuiTextField-root .MuiOutlinedInput-root {
+  background-color: rgba(0, 0, 0, 0.3);
+  border-color: rgba(0, 212, 255, 0.2);
+}
+
+.MuiTextField-root .MuiOutlinedInput-root:hover {
+  border-color: rgba(0, 212, 255, 0.5);
+}
+
+.MuiTextField-root .MuiOutlinedInput-root.Mui-focused {
+  border-color: #00d4ff;
+  box-shadow: 0 0 15px rgba(0, 212, 255, 0.2);
+}
+
+.MuiOutlinedInput-input {
+  color: #d0d0d0;
+}
+
+.MuiOutlinedInput-input::placeholder {
+  color: #666;
+  opacity: 0.7;
+}
+
+/* Typography */
+.MuiTypography-h1,
+.MuiTypography-h2,
+.MuiTypography-h3,
+.MuiTypography-h4,
+.MuiTypography-h5,
+.MuiTypography-h6 {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* Product Grid */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 24px;
+  padding: 20px 0;
+}
+
+@media (max-width: 768px) {
+  .product-grid {
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 16px;
+  }
+}
+
+/* Tables */
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+tbody tr {
+  border-bottom: 1px solid rgba(0, 212, 255, 0.1);
+  transition: all 0.3s ease;
+}
+
+tbody tr:hover {
+  background-color: rgba(0, 212, 255, 0.08);
+  border-bottom-color: rgba(0, 212, 255, 0.3);
+}
+
+th {
+  color: #00d4ff;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 0.5px;
+}
+
+/* RC themed sections */
+.rc-section {
+  background: linear-gradient(135deg, rgba(26, 31, 46, 0.7), rgba(15, 20, 25, 0.7));
+  border: 1px solid rgba(0, 212, 255, 0.2);
+  border-radius: 8px;
+  padding: 20px;
+  margin: 20px 0;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* Accent colors */
+.accent-cyan {
+  color: #00d4ff;
+  text-shadow: 0 0 8px rgba(0, 212, 255, 0.5);
+}
+
+.accent-highlight {
+  color: #00f0ff;
+  font-weight: 600;
+}
+
+/* Badge styling */
+.MuiBadge-standard {
+  background: linear-gradient(135deg, #00d4ff, #0099cc);
+  box-shadow: 0 0 12px rgba(0, 212, 255, 0.6);
+}
+
+/* Input focus effect */
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: #00d4ff;
+  box-shadow: 0 0 15px rgba(0, 212, 255, 0.2);
+}
+
+/* Smooth transitions */
+button,
+a,
+.MuiButton-root {
+  transition: all 0.3s ease;
+}
+
+/* Padding and margins */
+@media (max-width: 600px) {
+  body {
+    font-size: 14px;
+  }
+
+  .product-grid {
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  }
+}

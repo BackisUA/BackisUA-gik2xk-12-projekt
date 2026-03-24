@@ -1,0 +1,66 @@
+/* RC Cursor Styling - Modern Professional Design */
+
+.rc-cursor {
+  position: fixed;
+  width: 40px;
+  height: 40px;
+  pointer-events: none;
+  z-index: 8000;
+  transition: transform 0.1s ease-out;
+}
+
+.crosshair-h,
+.crosshair-v {
+  position: absolute;
+  background: linear-gradient(90deg, transparent, #00d4ff, transparent);
+  box-shadow: 0 0 12px rgba(0, 212, 255, 0.7);
+}
+
+.crosshair-h {
+  width: 28px;
+  height: 1.5px;
+  top: 50%;
+  left: 6px;
+  transform: translateY(-50%);
+}
+
+.crosshair-v {
+  width: 1.5px;
+  height: 28px;
+  left: 50%;
+  top: 6px;
+  transform: translateX(-50%);
+}
+
+.cursor-center {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  background: #00d4ff;
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 12px rgba(0, 212, 255, 0.9), inset 0 0 5px rgba(255, 255, 255, 0.4);
+}
+
+.cursor-glow {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  border: 1.5px solid rgba(0, 212, 255, 0.5);
+  border-radius: 50%;
+  top: 0;
+  left: 0;
+  box-shadow: 0 0 16px rgba(0, 212, 255, 0.5);
+  animation: pulse-glow 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 16px rgba(0, 212, 255, 0.5), 0 0 28px rgba(0, 212, 255, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 24px rgba(0, 212, 255, 0.7), 0 0 40px rgba(0, 212, 255, 0.3);
+  }
+}

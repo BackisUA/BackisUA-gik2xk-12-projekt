@@ -1,0 +1,994 @@
+/* CARMAGEDDON - Chaotic RC Car Destruction Effect */
+
+/* Content Mask - Hide page behind destruction */
+.destruction-content-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #0a0e15;
+  pointer-events: none;
+  z-index: 9897;
+}
+
+/* RC Racing Container */
+.rc-racing-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9900;
+  overflow: hidden;
+  background: linear-gradient(135deg, #0a0e15 0%, #0d1520 100%);
+}
+
+/* ===== EFFECTS LAYER ===== */
+
+/* Dust Clouds */
+.dust-cloud {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(200, 180, 140, 0.4), transparent);
+  pointer-events: none;
+  z-index: 9901;
+}
+
+.dust-1 {
+  width: 400px;
+  height: 400px;
+  left: 20%;
+  top: 30%;
+  animation: dust-billow 2.2s ease-out forwards;
+}
+
+.dust-2 {
+  width: 500px;
+  height: 500px;
+  right: 15%;
+  top: 50%;
+  animation: dust-billow 2.4s ease-out 0.2s forwards;
+}
+
+.dust-3 {
+  width: 350px;
+  height: 350px;
+  left: 50%;
+  bottom: 10%;
+  animation: dust-billow 2.0s ease-out 0.4s forwards;
+}
+
+.dust-4 {
+  width: 450px;
+  height: 450px;
+  right: 30%;
+  top: 20%;
+  animation: dust-billow 2.3s ease-out 0.6s forwards;
+}
+
+.dust-5 {
+  width: 380px;
+  height: 380px;
+  left: 10%;
+  top: 60%;
+  animation: dust-billow 2.1s ease-out 0.8s forwards;
+}
+
+.dust-6 {
+  width: 420px;
+  height: 420px;
+  left: 70%;
+  bottom: 15%;
+  animation: dust-billow 2.2s ease-out 1.0s forwards;
+}
+
+@keyframes dust-billow {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  40% {
+    opacity: 0.8;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.5);
+  }
+}
+
+/* Collision Sparks */
+.spark-burst {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9902;
+  background: radial-gradient(circle, rgba(255, 200, 100, 0.8), transparent);
+  box-shadow: 0 0 30px rgba(255, 150, 50, 0.6);
+}
+
+.spark-1 {
+  width: 200px;
+  height: 200px;
+  left: 30%;
+  top: 40%;
+  animation: spark-explode 1.8s cubic-bezier(0.36, 0, 0.66, -0.56) forwards;
+}
+
+.spark-2 {
+  width: 180px;
+  height: 180px;
+  right: 25%;
+  bottom: 30%;
+  animation: spark-explode 1.6s cubic-bezier(0.36, 0, 0.66, -0.56) 0.3s forwards;
+}
+
+.spark-3 {
+  width: 220px;
+  height: 220px;
+  left: 60%;
+  top: 20%;
+  animation: spark-explode 2.0s cubic-bezier(0.36, 0, 0.66, -0.56) 0.6s forwards;
+}
+
+.spark-4 {
+  width: 160px;
+  height: 160px;
+  right: 10%;
+  top: 30%;
+  animation: spark-explode 1.9s cubic-bezier(0.36, 0, 0.66, -0.56) 0.8s forwards;
+}
+
+.spark-5 {
+  width: 190px;
+  height: 190px;
+  left: 15%;
+  bottom: 25%;
+  animation: spark-explode 1.7s cubic-bezier(0.36, 0, 0.66, -0.56) 1.0s forwards;
+}
+
+.spark-6 {
+  width: 210px;
+  height: 210px;
+  left: 50%;
+  bottom: 20%;
+  animation: spark-explode 2.1s cubic-bezier(0.36, 0, 0.66, -0.56) 1.2s forwards;
+}
+
+.spark-7 {
+  width: 170px;
+  height: 170px;
+  right: 35%;
+  top: 50%;
+  animation: spark-explode 1.8s cubic-bezier(0.36, 0, 0.66, -0.56) 1.4s forwards;
+}
+
+.spark-8 {
+  width: 200px;
+  height: 200px;
+  left: 40%;
+  top: 15%;
+  animation: spark-explode 1.6s cubic-bezier(0.36, 0, 0.66, -0.56) 1.6s forwards;
+}
+
+.spark-9 {
+  width: 185px;
+  height: 185px;
+  right: 20%;
+  bottom: 40%;
+  animation: spark-explode 2.0s cubic-bezier(0.36, 0, 0.66, -0.56) 1.8s forwards;
+}
+
+.spark-10 {
+  width: 195px;
+  height: 195px;
+  left: 25%;
+  top: 60%;
+  animation: spark-explode 1.9s cubic-bezier(0.36, 0, 0.66, -0.56) 2.0s forwards;
+}
+
+@keyframes spark-explode {
+  0% {
+    opacity: 1;
+    transform: scale(0);
+  }
+  40% {
+    opacity: 0.8;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1);
+  }
+}
+
+/* ===== TIRE TRACKS ===== */
+.tire-tracks {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9903;
+}
+
+.tire-track {
+  stroke: rgba(0, 212, 255, 0.4);
+  stroke-width: 4;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 6px rgba(0, 212, 255, 0.3));
+}
+
+/* Track animation timings */
+.track-draw-1 {
+  stroke-dasharray: 2000;
+  stroke-dashoffset: 2000;
+  animation: track-draw 1.2s ease-in-out 0.0s forwards;
+}
+
+.track-draw-2 {
+  stroke-dasharray: 2000;
+  stroke-dashoffset: 2000;
+  animation: track-draw 1.2s ease-in-out 0.15s forwards;
+}
+
+.track-draw-3 {
+  stroke-dasharray: 2000;
+  stroke-dashoffset: 2000;
+  animation: track-draw 1.2s ease-in-out 0.3s forwards;
+}
+
+.track-draw-4 {
+  stroke-dasharray: 2000;
+  stroke-dashoffset: 2000;
+  animation: track-draw 1.2s ease-in-out 0.45s forwards;
+}
+
+.track-draw-5 {
+  stroke-dasharray: 1500;
+  stroke-dashoffset: 1500;
+  animation: track-draw 1.0s ease-in-out 0.2s forwards;
+}
+
+.track-draw-6 {
+  stroke-dasharray: 1500;
+  stroke-dashoffset: 1500;
+  animation: track-draw 1.0s ease-in-out 0.35s forwards;
+}
+
+.track-draw-7 {
+  stroke-dasharray: 1500;
+  stroke-dashoffset: 1500;
+  animation: track-draw 1.0s ease-in-out 0.5s forwards;
+}
+
+.track-draw-8 {
+  stroke-dasharray: 2500;
+  stroke-dashoffset: 2500;
+  animation: track-draw 1.4s ease-in-out 0.4s forwards;
+}
+
+.track-draw-9 {
+  stroke-dasharray: 2500;
+  stroke-dashoffset: 2500;
+  animation: track-draw 1.4s ease-in-out 0.55s forwards;
+}
+
+@keyframes track-draw {
+  0% {
+    stroke-dashoffset: 2500;
+    stroke: rgba(0, 212, 255, 0.1);
+  }
+  50% {
+    stroke: rgba(0, 212, 255, 0.4);
+  }
+  100% {
+    stroke-dashoffset: 0;
+    stroke: rgba(0, 212, 255, 0.55);
+  }
+}
+
+/* ===== RC CARS ===== */
+.rc-car {
+  position: absolute;
+  width: 70px;
+  height: 40px;
+  z-index: 9904;
+}
+
+/* Car chassis container */
+.car-chassis {
+  position: relative;
+  width: 100%;
+  height: 65%;
+  margin-top: 2px;
+}
+
+/* Car body */
+.car-body {
+  position: absolute;
+  width: 85%;
+  height: 100%;
+  left: 15%;
+  background: linear-gradient(135deg, #e63946 0%, #a4161a 100%);
+  border-radius: 8px 6px 6px 8px;
+  border: 1.5px solid rgba(230, 57, 70, 0.9);
+  box-shadow: 
+    0 3px 10px rgba(0, 0, 0, 0.7),
+    inset 0 1px 2px rgba(255, 100, 100, 0.3),
+    0 0 12px rgba(230, 57, 70, 0.4);
+}
+
+/* Cabin/Cockpit */
+.car-cabin {
+  position: absolute;
+  top: 3px;
+  left: 8px;
+  width: 55%;
+  height: 70%;
+  background: linear-gradient(135deg, #ff6b6b 0%, #e63946 100%);
+  border-radius: 4px;
+  border: 1px solid rgba(255, 107, 107, 0.7);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+/* Windshield */
+.car-window {
+  position: absolute;
+  top: 4px;
+  left: 12px;
+  width: 40%;
+  height: 65%;
+  background: rgba(0, 212, 255, 0.2);
+  border-radius: 3px;
+  border: 1px solid rgba(0, 212, 255, 0.5);
+  box-shadow: inset 0 1px 3px rgba(0, 212, 255, 0.3);
+}
+
+/* Front bumper */
+.car-bumper {
+  position: absolute;
+  background: linear-gradient(90deg, #555, #333);
+  border: 1px solid #222;
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.1);
+}
+
+.bumper.front {
+  width: 15%;
+  height: 100%;
+  left: 0;
+  border-radius: 6px 0 0 6px;
+}
+
+.bumper.rear {
+  width: 10%;
+  height: 100%;
+  right: 0;
+  border-radius: 0 4px 4px 0;
+}
+
+/* Rear spoiler */
+.car-spoiler {
+  position: absolute;
+  width: 8px;
+  height: 110%;
+  right: 0;
+  bottom: -5px;
+  background: linear-gradient(90deg, #333, #1a1a1a);
+  border-radius: 2px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
+}
+
+/* Wheels */
+.car-wheel {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #888, #1a1a1a);
+  border: 1.5px solid rgba(50, 50, 50, 0.8);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.9), inset -2px -2px 4px rgba(0, 0, 0, 0.8);
+}
+
+.wheel-front-left,
+.wheel-front-right {
+  width: 16px;
+  height: 16px;
+  top: 66%;
+  animation: wheel-spin-fast 0.4s steps(6) infinite;
+}
+
+.wheel-rear-left,
+.wheel-rear-right {
+  width: 14px;
+  height: 14px;
+  top: 70%;
+  animation: wheel-spin-fast 0.35s steps(6) infinite 0.1s;
+}
+
+.wheel-front-left {
+  left: 8px;
+}
+
+.wheel-front-right {
+  right: 8px;
+}
+
+.wheel-rear-left {
+  left: 18px;
+}
+
+.wheel-rear-right {
+  right: 18px;
+}
+
+@keyframes wheel-spin-fast {
+  0%, 100% { background: radial-gradient(circle at 35% 35%, #888, #1a1a1a); }
+  20% { background: radial-gradient(circle at 65% 35%, #888, #1a1a1a); }
+  40% { background: radial-gradient(circle at 65% 65%, #888, #1a1a1a); }
+  60% { background: radial-gradient(circle at 35% 65%, #888, #1a1a1a); }
+}
+
+/* Headlights */
+.headlight-left,
+.headlight-right {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: radial-gradient(circle, #ffff99, #ffcc00);
+  border-radius: 50%;
+  top: 4px;
+  box-shadow: 0 0 8px #ffcc00, inset 0 0 3px rgba(255, 255, 200, 0.6);
+  animation: headlight-glow 1s ease-in-out infinite;
+}
+
+.headlight-left {
+  left: 3px;
+}
+
+.headlight-right {
+  left: 14px;
+}
+
+@keyframes headlight-glow {
+  0%, 100% { opacity: 0.8; }
+  50% { opacity: 1; }
+}
+
+/* Smoke trail */
+.smoke-trail {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  background: 
+    radial-gradient(circle at 5% 50%, rgba(150, 130, 110, 0.3), transparent 25%),
+    radial-gradient(circle at 10% 40%, rgba(140, 120, 100, 0.25), transparent 30%),
+    radial-gradient(circle at 8% 60%, rgba(160, 140, 120, 0.2), transparent 28%);
+  animation: smoke-puff 2s ease-out forwards;
+}
+
+@keyframes smoke-puff {
+  0% {
+    opacity: 0;
+    transform: scaleX(0.1);
+  }
+  30% {
+    opacity: 0.7;
+  }
+  100% {
+    opacity: 0;
+    transform: scaleX(1.5) scaleY(1.2);
+  }
+}
+
+/* ===== CAR PATH ANIMATIONS ===== */
+
+/* Horizontal sweep - left to right */
+.car-path-0 {
+  top: calc(15% + var(--car-delay) * 40px);
+  animation: car-sweep-h-1 var(--animation-duration) cubic-bezier(0.35, 0, 0.65, 1) var(--car-delay) forwards;
+}
+
+@keyframes car-sweep-h-1 {
+  0% {
+    left: -70px;
+    opacity: 1;
+  }
+  100% {
+    left: 100vw;
+    opacity: 1;
+  }
+}
+
+/* Horizontal sweep - right to left */
+.car-path-1 {
+  top: calc(50% + var(--car-delay) * 50px);
+  transform: scaleX(-1);
+  animation: car-sweep-h-2 var(--animation-duration) cubic-bezier(0.35, 0, 0.65, 1) var(--car-delay) forwards;
+}
+
+@keyframes car-sweep-h-2 {
+  0% {
+    right: -70px;
+    opacity: 1;
+  }
+  100% {
+    right: 100vw;
+    opacity: 1;
+  }
+}
+
+/* Vertical sweep - bottom to top */
+.car-path-2 {
+  left: calc(25% + var(--car-delay) * 60px);
+  transform: rotate(90deg);
+  animation: car-sweep-v var(--animation-duration) cubic-bezier(0.35, 0, 0.65, 1) var(--car-delay) forwards;
+}
+
+@keyframes car-sweep-v {
+  0% {
+    bottom: -40px;
+    opacity: 1;
+  }
+  100% {
+    bottom: 100vh;
+    opacity: 1;
+  }
+}
+
+/* Diagonal 1 - top-left to bottom-right */
+.car-path-3 {
+  animation: car-diagonal-1 var(--animation-duration) cubic-bezier(0.35, 0, 0.65, 1) var(--car-delay) forwards;
+  transform: rotate(-30deg);
+}
+
+@keyframes car-diagonal-1 {
+  0% {
+    left: -70px;
+    top: -40px;
+    opacity: 1;
+  }
+  100% {
+    left: 100vw;
+    top: 100vh;
+    opacity: 1;
+  }
+}
+
+/* Diagonal 2 - top-right to bottom-left */
+.car-path-4 {
+  animation: car-diagonal-2 var(--animation-duration) cubic-bezier(0.35, 0, 0.65, 1) var(--car-delay) forwards;
+  transform: rotate(30deg) scaleX(-1);
+}
+
+@keyframes car-diagonal-2 {
+  0% {
+    right: -70px;
+    top: -40px;
+    opacity: 1;
+  }
+  100% {
+    right: 100vw;
+    top: 100vh;
+    opacity: 1;
+  }
+}
+
+/* Smooth fade to black */
+.destruction-fade-to-black {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #0a0e15;
+  pointer-events: none;
+  z-index: 9910;
+  animation: final-fade 1.0s ease-in forwards;
+}
+
+@keyframes final-fade {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+  .rc-car {
+    width: 60px;
+    height: 35px;
+  }
+  
+  .car-wheel {
+    animation-duration: 0.35s;
+  }
+}
+
+@media (max-width: 768px) {
+  .rc-car {
+    width: 50px;
+    height: 30px;
+  }
+  
+  .dust-cloud {
+    opacity: 0.6;
+  }
+}
+
+.tire-track {
+  stroke: rgba(0, 212, 255, 0.4);
+  stroke-width: 4;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 6px rgba(0, 212, 255, 0.3));
+}
+
+/* Track animation timings */
+.track-draw-1 {
+  stroke-dasharray: 2000;
+  stroke-dashoffset: 2000;
+  animation: track-draw 1.2s ease-in-out 0.0s forwards;
+}
+
+.track-draw-2 {
+  stroke-dasharray: 2000;
+  stroke-dashoffset: 2000;
+  animation: track-draw 1.2s ease-in-out 0.15s forwards;
+}
+
+.track-draw-3 {
+  stroke-dasharray: 2000;
+  stroke-dashoffset: 2000;
+  animation: track-draw 1.2s ease-in-out 0.3s forwards;
+}
+
+.track-draw-4 {
+  stroke-dasharray: 2000;
+  stroke-dashoffset: 2000;
+  animation: track-draw 1.2s ease-in-out 0.45s forwards;
+}
+
+.track-draw-5 {
+  stroke-dasharray: 1500;
+  stroke-dashoffset: 1500;
+  animation: track-draw 1.0s ease-in-out 0.2s forwards;
+}
+
+.track-draw-6 {
+  stroke-dasharray: 1500;
+  stroke-dashoffset: 1500;
+  animation: track-draw 1.0s ease-in-out 0.35s forwards;
+}
+
+.track-draw-7 {
+  stroke-dasharray: 1500;
+  stroke-dashoffset: 1500;
+  animation: track-draw 1.0s ease-in-out 0.5s forwards;
+}
+
+.track-draw-8 {
+  stroke-dasharray: 2500;
+  stroke-dashoffset: 2500;
+  animation: track-draw 1.4s ease-in-out 0.4s forwards;
+}
+
+.track-draw-9 {
+  stroke-dasharray: 2500;
+  stroke-dashoffset: 2500;
+  animation: track-draw 1.4s ease-in-out 0.55s forwards;
+}
+
+@keyframes track-draw {
+  0% {
+    stroke-dashoffset: 2500;
+    stroke: rgba(0, 212, 255, 0.1);
+  }
+  50% {
+    stroke: rgba(0, 212, 255, 0.4);
+  }
+  100% {
+    stroke-dashoffset: 0;
+    stroke: rgba(0, 212, 255, 0.55);
+  }
+}
+
+/* RC Car Base Styling */
+.rc-car {
+  position: absolute;
+  width: 60px;
+  height: 35px;
+  filter: drop-shadow(0 0 8px rgba(0, 212, 255, 0.4));
+}
+
+.car-body {
+  position: relative;
+  width: 100%;
+  height: 60%;
+  background: linear-gradient(135deg, #e63946 0%, #a4161a 100%);
+  border-radius: 4px;
+  border: 1.5px solid rgba(230, 57, 70, 0.8);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.6), inset 0 1px 2px rgba(255, 100, 100, 0.2);
+  margin-bottom: 2px;
+}
+
+.car-cabin {
+  position: absolute;
+  top: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 70%;
+  height: 70%;
+  background: linear-gradient(135deg, #ff6b6b 0%, #e63946 100%);
+  border-radius: 2px;
+  border: 1px solid rgba(255, 107, 107, 0.6);
+}
+
+.car-window {
+  position: absolute;
+  top: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 50%;
+  height: 60%;
+  background: rgba(0, 212, 255, 0.15);
+  border-radius: 2px;
+  border: 1px solid rgba(0, 212, 255, 0.4);
+  box-shadow: inset 0 1px 3px rgba(0, 212, 255, 0.2);
+}
+
+.car-wheel {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  background: radial-gradient(circle at 35% 35%, #555, #222);
+  border-radius: 50%;
+  border: 1px solid rgba(100, 100, 100, 0.5);
+  bottom: 0;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.8), inset -2px -2px 4px rgba(0, 0, 0, 0.6);
+}
+
+.wheel-front {
+  left: 12px;
+  animation: wheel-spin 0.6s steps(4) infinite;
+}
+
+.wheel-back {
+  right: 12px;
+  animation: wheel-spin 0.6s steps(4) infinite 0.15s;
+}
+
+@keyframes wheel-spin {
+  0%, 100% {
+    background: radial-gradient(circle at 35% 35%, #555, #222);
+  }
+  25% {
+    background: radial-gradient(circle at 65% 35%, #555, #222);
+  }
+  50% {
+    background: radial-gradient(circle at 65% 65%, #555, #222);
+  }
+  75% {
+    background: radial-gradient(circle at 35% 65%, #555, #222);
+  }
+}
+
+/* Car 1 - Left to Right, Upper middle path */
+.car-1 {
+  top: 20%;
+  left: -100px;
+  animation: car-race-1 2.0s cubic-bezier(0.42, 0, 0.58, 1) forwards;
+  z-index: 9902;
+}
+
+@keyframes car-race-1 {
+  0% {
+    left: -60px;
+    top: 20%;
+    opacity: 1;
+  }
+  50% {
+    top: 18%;
+  }
+  100% {
+    left: 100vw;
+    top: 22%;
+    opacity: 1;
+  }
+}
+
+/* Car 2 - Right to Left, Lower middle path */
+.car-2 {
+  top: 60%;
+  right: -100px;
+  animation: car-race-2 2.2s cubic-bezier(0.42, 0, 0.58, 1) 0.3s forwards;
+  z-index: 9903;
+  transform: scaleX(-1);
+}
+
+@keyframes car-race-2 {
+  0% {
+    right: -60px;
+    top: 60%;
+    opacity: 1;
+  }
+  50% {
+    top: 58%;
+  }
+  100% {
+    right: 100vw;
+    top: 62%;
+    opacity: 1;
+  }
+}
+
+/* Car 3 - Diagonal, Top-Right to Bottom-Left */
+.car-3 {
+  top: 10%;
+  right: -100px;
+  animation: car-race-3 2.4s cubic-bezier(0.42, 0, 0.58, 1) 0.6s forwards;
+  z-index: 9904;
+  transform: rotate(-25deg) scaleX(-1);
+}
+
+@keyframes car-race-3 {
+  0% {
+    right: -60px;
+    top: 10%;
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.9;
+  }
+  100% {
+    right: 100vw;
+    top: 80%;
+    opacity: 1;
+  }
+}
+
+/* Car 3 - Diagonal opposite, Bottom-Right to Top-Left */
+.car-6 {
+  bottom: -100px;
+  right: -100px;
+  animation: car-race-6 2.4s cubic-bezier(0.42, 0, 0.58, 1) 0.8s forwards;
+  z-index: 9905;
+  transform: rotate(155deg);
+}
+
+@keyframes car-race-6 {
+  0% {
+    bottom: -100px;
+    right: -100px;
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.9;
+  }
+  100% {
+    bottom: 100vh;
+    right: 100vw;
+    opacity: 1;
+  }
+}
+
+/* Car 4 - Vertical, bottom to top on right side */
+.car-4 {
+  right: 20%;
+  bottom: -100px;
+  animation: car-race-4 1.8s cubic-bezier(0.42, 0, 0.58, 1) 0.4s forwards;
+  z-index: 9905;
+  transform: rotate(90deg);
+}
+
+@keyframes car-race-4 {
+  0% {
+    bottom: -100px;
+    right: 20%;
+    opacity: 1;
+  }
+  50% {
+    right: 21%;
+  }
+  100% {
+    bottom: 100vh;
+    right: 19%;
+    opacity: 1;
+  }
+}
+
+/* Car 5 - Left to Right, lower section */
+.car-5 {
+  bottom: 15%;
+  left: -100px;
+  animation: car-race-5 2.1s cubic-bezier(0.42, 0, 0.58, 1) 0.5s forwards;
+  z-index: 9906;
+}
+
+@keyframes car-race-5 {
+  0% {
+    left: -100px;
+    bottom: 15%;
+    opacity: 1;
+  }
+  50% {
+    bottom: 16%;
+  }
+  100% {
+    left: 100vw;
+    bottom: 14%;
+    opacity: 1;
+  }
+}
+
+/* Smooth fade to transparent for thank you screen */
+.destruction-fade-to-black {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #0a0e15;
+  pointer-events: none;
+  z-index: 9905;
+  animation: fade-to-black 1.0s ease-in forwards;
+}
+
+@keyframes fade-to-black {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+  .rc-car {
+    width: 50px;
+    height: 30px;
+  }
+  
+  .car-body {
+    height: 60%;
+    border-radius: 3px;
+  }
+  
+  .car-wheel {
+    width: 12px;
+    height: 12px;
+  }
+  
+  .wheel-front {
+    left: 10px;
+  }
+  
+  .wheel-back {
+    right: 10px;
+  }
+}
+
+@media (max-width: 768px) {
+  .rc-car {
+    width: 40px;
+    height: 25px;
+  }
+  
+  .car-wheel {
+    width: 10px;
+    height: 10px;
+  }
+  
+  .tire-track {
+    stroke-width: 2;
+  }
+}
